@@ -1,63 +1,9 @@
 'use client'
-
-import { useEffect, useRef, useState } from 'react'
-import { Ceremony } from './ceremony'
-import { Closing } from './closing'
-import { FloatingGallery } from './floating-gallery'
-import { Hero } from './hero'
-import { InvitationMessage } from './invitation-message'
-import { MusicControl } from './music-control'
-import { OpeningScreen } from './opening-screen'
-
-type Stage = 'closed' | 'opening' | 'open'
-
-export function InvitationExperience() {
-  const audioRef = useRef<HTMLAudioElement>(null)
-  const [stage, setStage] = useState<Stage>('closed')
-  const [audioUnavailable, setAudioUnavailable] = useState(false)
-
-  useEffect(() => {
-    document.body.style.overflow = stage === 'open' ? '' : 'hidden'
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [stage])
-
-  const handleOpen = () => {
-    const audio = audioRef.current
-    if (audio) {
-      audio.volume = 0.35
-      audio.play().catch(() => setAudioUnavailable(true))
-    }
-    window.scrollTo({ top: 0 })
-    setStage('opening')
-    window.setTimeout(() => setStage('open'), 1600)
-  }
-
-  return (
-    <>
-      <audio
-        ref={audioRef}
-        src="/audio/wedding-music.mp3"
-        loop
-        preload="auto"
-        onError={() => setAudioUnavailable(true)}
-      />
-
-      {stage !== 'open' ? <OpeningScreen leaving={stage === 'opening'} onOpen={handleOpen} /> : null}
-
-      {stage !== 'closed' ? (
-        <>
-          <main>
-            <Hero />
-            <InvitationMessage />
-            <FloatingGallery />
-            <Ceremony />
-            <Closing />
-          </main>
-          <MusicControl audioRef={audioRef} unavailable={audioUnavailable} />
-        </>
-      ) : null}
-    </>
-  )
-}
+import {useEffect,useRef,useState} from 'react'
+import {OpeningScreen} from './opening-screen'
+import {Editorial} from './editorial'
+import {MusicControl} from './music-control'
+export function InvitationExperience(){const [stage,setStage]=useState<'cover'|'turn'|'open'>('cover');const audio=useRef<HTMLAudioElement>(null);const [missing,setMissing]=useState(false)
+useEffect(()=>{if(stage==='turn'){const id=setTimeout(()=>{window.scrollTo({top:0,behavior:'instant'});setStage('open')},620);return ()=>clearTimeout(id)}if(stage==='open')document.getElementById('journal')?.focus({preventScroll:true})},[stage])
+function open(){setStage('turn');if(audio.current){audio.current.volume=.35;audio.current.play().catch(()=>setMissing(true))}}
+return <><audio ref={audio} preload="none" loop src="/audio/wedding-music.mp3" onError={()=>setMissing(true)}/>{stage!=='open'?<OpeningScreen onOpen={open} leaving={stage==='turn'}/>:<><Editorial/><MusicControl audioRef={audio} unavailable={missing}/></>}</>}
