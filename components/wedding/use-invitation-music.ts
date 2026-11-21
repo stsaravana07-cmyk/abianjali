@@ -31,10 +31,10 @@ export function useInvitationMusic(track?: string) {
   const audio = useRef<HTMLAudioElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const player = useRef<Player | null>(null)
-  const settings = useRef({ muted: false, volume: .35, wanted: false, started: false, fallback: false, ready: false })
+  const settings = useRef({ muted: false, volume: 1, wanted: false, started: false, fallback: false, ready: false })
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
-  const [volume, setVolume] = useState(.35)
+  const [volume, setVolume] = useState(settings.current.volume)
   const [fallback, setFallback] = useState(false)
   const [unavailable, setUnavailable] = useState(false)
   const s = settings.current
