@@ -1,63 +1,53 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Ceremony } from './ceremony'
-import { Closing } from './closing'
-import { FloatingGallery } from './floating-gallery'
-import { Hero } from './hero'
-import { InvitationMessage } from './invitation-message'
-import { MusicControl } from './music-control'
 import { OpeningScreen } from './opening-screen'
+import { Editorial } from './editorial'
+import { MusicControl } from './music-control'
+import { useInvitationMusic } from './use-invitation-music'
 
-type Stage = 'closed' | 'opening' | 'open'
+const chapters = new Set(['journal', 'story', 'ceremony', 'family', 'location'])
 
-export function InvitationExperience() {
-  const audioRef = useRef<HTMLAudioElement>(null)
-  const [stage, setStage] = useState<Stage>('closed')
-  const [audioUnavailable, setAudioUnavailable] = useState(false)
+export function InvitationExperience({ track }: { track?: string }) {
+  const [chapter, setChapter] = useState('cover')
+  const [leaving, setLeaving] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const music = useInvitationMusic(track)
+  const [panelOpen, setPanelOpen] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = stage === 'open' ? '' : 'hidden'
+    function sync() {
+      if (timer.current) clearTimeout(timer.current)
+      setLeaving(false)
+      const id = window.location.hash.slice(1)
+      setChapter(chapters.has(id) ? id : 'cover')
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
     return () => {
-      document.body.style.overflow = ''
+      window.removeEventListener('hashchange', sync)
+      if (timer.current) clearTimeout(timer.current)
     }
-  }, [stage])
+  }, [])
 
-  const handleOpen = () => {
-    const audio = audioRef.current
-    if (audio) {
-      audio.volume = 0.35
-      audio.play().catch(() => setAudioUnavailable(true))
-    }
-    window.scrollTo({ top: 0 })
-    setStage('opening')
-    window.setTimeout(() => setStage('open'), 1600)
+  useEffect(() => {
+    const target = document.getElementById(chapter)
+    if (chapter === 'cover') { music.pause(); setPanelOpen(false) }
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ behavior: 'instant' })
+  }, [chapter])
+
+  function open() {
+    if (leaving) return
+    setLeaving(true)
+    music.play()
+    timer.current = setTimeout(() => { window.location.hash = 'journal' },
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 620)
   }
 
-  return (
-    <>
-      <audio
-        ref={audioRef}
-        src="/audio/wedding-music.mp3"
-        loop
-        preload="auto"
-        onError={() => setAudioUnavailable(true)}
-      />
-
-      {stage !== 'open' ? <OpeningScreen leaving={stage === 'opening'} onOpen={handleOpen} /> : null}
-
-      {stage !== 'closed' ? (
-        <>
-          <main>
-            <Hero />
-            <InvitationMessage />
-            <FloatingGallery />
-            <Ceremony />
-            <Closing />
-          </main>
-          <MusicControl audioRef={audioRef} unavailable={audioUnavailable} />
-        </>
-      ) : null}
-    </>
-  )
+  return <>
+    <audio ref={music.audio} preload="none" loop src={track} onPlaying={music.syncLocal} onPause={music.syncLocal} onError={music.useFallback}/>
+    <div ref={music.host} hidden={!panelOpen || music.controls.unavailable} className="fixed bottom-24 right-5 z-40 w-72 max-w-[90vw] md:right-8"/>
+    {chapter === 'cover' ? <OpeningScreen leaving={leaving} onOpen={open}/> : <><Editorial/><MusicControl {...music.controls} open={panelOpen} setOpen={setPanelOpen}/></>}
+  </>
 }
