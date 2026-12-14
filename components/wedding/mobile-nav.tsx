@@ -85,3 +85,4 @@ export function MobileNav({ onBackToCover }: { onBackToCover?: () => void }) {
     </div>
   )
 }
+

@@ -27,7 +27,7 @@ export function InvitationExperience() {
   const handleOpen = () => {
     const audio = audioRef.current
     if (audio) {
-      audio.volume = 0.35
+      audio.volume = 1
       audio.play().catch(() => setAudioUnavailable(true))
     }
     window.scrollTo({ top: 0 })
@@ -39,11 +39,13 @@ export function InvitationExperience() {
     <>
       <audio
         ref={audioRef}
-        src="/audio/wedding-music.mp3"
         loop
         preload="auto"
         onError={() => setAudioUnavailable(true)}
-      />
+      >
+        <source src="/audio/invitation.mp3" type="audio/mpeg" />
+        <source src="/audio/wedding-music.mp3" type="audio/mpeg" />
+      </audio>
 
       {stage !== 'open' ? <OpeningScreen leaving={stage === 'opening'} onOpen={handleOpen} /> : null}
 
