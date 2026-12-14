@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-const WEDDING_TIME = new Date('2026-12-27T10:00:00+05:30').getTime()
+const WEDDING_TIME = new Date('2026-12-27T00:00:00+05:30').getTime()
 
 function remaining(now: number) {
   const diff = Math.max(0, WEDDING_TIME - now)
