@@ -6,6 +6,7 @@ import { Closing } from './closing'
 import { FloatingGallery } from './floating-gallery'
 import { Hero } from './hero'
 import { InvitationMessage } from './invitation-message'
+import { MobileNav } from './mobile-nav'
 import { MusicControl } from './music-control'
 import { OpeningScreen } from './opening-screen'
 
@@ -48,6 +49,7 @@ export function InvitationExperience() {
 
       {stage !== 'closed' ? (
         <>
+          <MobileNav onBackToCover={() => setStage('closed')} />
           <main>
             <Hero />
             <InvitationMessage />

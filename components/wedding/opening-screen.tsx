@@ -2,8 +2,9 @@
 
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { GoldDivider, Monogram, OliveSprig } from './ornaments'
+import { Monogram, OliveSprig } from './ornaments'
 
 export function OpeningScreen({ leaving, onOpen }: { leaving: boolean; onOpen: () => void }) {
   return (
@@ -12,73 +13,98 @@ export function OpeningScreen({ leaving, onOpen }: { leaving: boolean; onOpen: (
       aria-modal="true"
       aria-labelledby="opening-title"
       className={cn(
-        'paper fixed inset-0 z-50 overflow-y-auto transition-all duration-[1600ms] ease-[cubic-bezier(0.65,0,0.35,1)]',
+        'fixed inset-0 z-50 h-svh overflow-hidden bg-forest p-1.5 transition-all duration-[1600ms] ease-[cubic-bezier(0.65,0,0.35,1)] sm:p-2.5',
         leaving && 'pointer-events-none -translate-y-6 opacity-0 blur-sm',
       )}
     >
-      <OliveSprig className="absolute -left-6 top-6 w-36 -scale-x-100 rotate-[200deg] text-olive/50 md:w-52" />
-      <OliveSprig className="absolute -right-4 bottom-4 w-36 text-olive/50 md:w-52" />
+      <div className="paper relative flex h-full w-full flex-col justify-between overflow-hidden border border-gold/40 px-4 py-2.5 sm:px-8 sm:py-4">
+        <OliveSprig className="pointer-events-none absolute -right-8 top-12 w-32 text-olive/35 sm:w-44" />
+        <OliveSprig className="pointer-events-none absolute -left-8 bottom-10 w-32 rotate-180 text-olive/35 sm:w-44" />
 
-      <div className="relative mx-auto flex min-h-full max-w-6xl flex-col items-center justify-center gap-10 px-6 py-12 md:flex-row md:gap-16 md:py-16">
-        <div className="rise-in relative w-[72vw] max-w-sm md:w-[38%]" style={{ '--delay': '0.2s' } as CSSProperties}>
-          <div className="absolute -inset-3 rounded-t-full border border-gold/50 md:-inset-4" aria-hidden="true" />
-          <div className="photo-shadow relative aspect-[3/4.2] overflow-hidden rounded-t-full">
-            <Image
-              src="/images/doors-embrace.jpg"
-              alt="Abhiram embracing Anjali from behind in front of weathered wooden doors, both smiling at the camera"
-              fill
-              priority
-              sizes="(min-width: 768px) 380px, 72vw"
-              className="object-cover object-[50%_45%]"
-            />
-          </div>
-          <p className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ivory px-4 font-sans text-[10px] uppercase tracking-[0.4em] text-olive">
-            Vol. I &middot; Forever
-          </p>
-        </div>
+        {/* Top editorial header */}
+        <header className="relative z-10 flex items-center justify-between border-b border-gold/35 pb-2 text-forest">
+          <span className="font-serif text-sm tracking-wider sm:text-base">
+            A<span className="italic text-gold">&amp;</span>A
+          </span>
+          <span className="font-sans text-[9px] uppercase tracking-[0.25em] text-olive sm:text-[10px]">
+            The Wedding Edition
+          </span>
+          <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-olive sm:text-[10px]">
+            Kerala, India MMXXVI
+          </span>
+        </header>
 
-        <div className="flex max-w-md flex-col items-center text-center md:items-start md:text-left">
-          <div className="rise-in" style={{ '--delay': '0.5s' } as CSSProperties}>
-            <Monogram />
+        {/* Main cover content */}
+        <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-evenly py-2 text-center">
+          {/* Matted photo with seal */}
+          <div className="rise-in relative" style={{ '--delay': '0.15s' } as CSSProperties}>
+            <div className="photo-shadow relative rotate-[1.2deg] bg-ivory p-2 pb-1.5 sm:p-2.5 sm:pb-2">
+              <div className="relative h-[27svh] min-h-[155px] max-h-[250px] aspect-[3/3.6] overflow-hidden">
+                <Image
+                  src="/images/doors-embrace.jpg"
+                  alt="Abhiram embracing Anjali from behind in front of weathered wooden doors, both smiling at the camera"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 260px, 210px"
+                  className="object-cover object-[50%_45%]"
+                />
+              </div>
+              <p className="pt-1 text-center font-script text-base text-olive sm:text-lg">
+                the beginning of forever
+              </p>
+            </div>
+
+            <div className="absolute -bottom-2 -left-6 scale-75 sm:-left-8 sm:scale-90" aria-hidden="true">
+              <Monogram className="bg-forest text-ivory shadow-md" />
+            </div>
           </div>
-          <p
-            className="rise-in mt-8 font-sans text-xs uppercase tracking-[0.5em] text-gold"
-            style={{ '--delay': '0.7s' } as CSSProperties}
-          >
-            Wedding Invitation
-          </p>
-          <h1
-            id="opening-title"
-            className="rise-in mt-5 font-serif text-5xl font-light leading-[0.95] text-forest md:text-7xl"
-            style={{ '--delay': '0.9s' } as CSSProperties}
-          >
-            Abhiram
-            <span className="my-1 block font-serif italic font-light text-4xl text-gold md:text-5xl">&amp;</span>
-            Anjali
-          </h1>
-          <div className="rise-in mt-7 w-full" style={{ '--delay': '1.1s' } as CSSProperties}>
-            <GoldDivider className="md:justify-start" />
-            <p className="mt-5 font-serif text-xl italic text-olive">Sunday, 27 December 2026</p>
+
+          {/* Names, date & venue */}
+          <div className="rise-in flex flex-col items-center" style={{ '--delay': '0.35s' } as CSSProperties}>
+            <div className="flex items-center gap-2.5">
+              <span className="h-px w-6 bg-gold/60" aria-hidden="true" />
+              <p className="font-sans text-[9px] uppercase tracking-[0.35em] text-olive sm:text-[10px]">
+                Wedding Invitation
+              </p>
+              <span className="h-px w-6 bg-gold/60" aria-hidden="true" />
+            </div>
+
+            <p className="mt-1.5 font-serif text-sm italic text-olive sm:text-base">Together with our families</p>
+
+            <h1
+              id="opening-title"
+              className="mt-1 font-serif text-3xl font-light leading-[1.05] text-forest sm:text-4xl"
+            >
+              Abhiram Prince
+              <span className="my-0.5 block font-serif text-xl italic text-gold sm:text-2xl">&amp;</span>
+              Anjali K Mathew
+            </h1>
+
+            <div className="mt-2.5 flex items-center gap-2.5 font-sans text-[10px] uppercase tracking-[0.2em] text-forest sm:text-xs">
+              <span>Sunday</span>
+              <span className="h-3 w-px bg-gold/60" aria-hidden="true" />
+              <span>27 December 2026</span>
+            </div>
+            <p className="mt-0.5 font-serif text-sm italic text-olive sm:text-base">Sacred Heart Church, Chalil</p>
           </div>
+
+          {/* CTA button */}
           <button
             type="button"
             onClick={onOpen}
-            className="rise-in group relative mt-10 overflow-hidden border border-forest px-10 py-4 font-sans text-xs uppercase tracking-[0.4em] text-forest transition-colors duration-700 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            style={{ '--delay': '1.4s' } as CSSProperties}
+            className="rise-in group inline-flex items-center gap-2.5 bg-forest px-7 py-3 font-sans text-[11px] uppercase tracking-[0.25em] text-ivory transition-colors hover:bg-olive focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:px-8 sm:py-3.5"
+            style={{ '--delay': '0.55s' } as CSSProperties}
           >
-            <span
-              className="absolute inset-0 -translate-y-full bg-forest transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-y-0"
-              aria-hidden="true"
-            />
-            <span className="relative">Open Invitation</span>
+            <span>Open Invitation</span>
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </button>
-          <p
-            className="rise-in mt-4 font-sans text-[11px] tracking-wider text-muted-foreground"
-            style={{ '--delay': '1.6s' } as CSSProperties}
-          >
-            Best experienced with sound on
-          </p>
         </div>
+
+        {/* Bottom editorial footer */}
+        <footer className="relative z-10 flex items-center justify-between border-t border-gold/35 pt-2 font-sans text-[9px] uppercase tracking-[0.2em] text-olive sm:text-[10px]">
+          <span>A Celebration of Love</span>
+          <span>No. 01 // Cover</span>
+        </footer>
       </div>
     </div>
   )

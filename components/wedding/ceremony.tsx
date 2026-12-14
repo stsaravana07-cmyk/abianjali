@@ -14,21 +14,41 @@ export function Ceremony() {
     <section id="ceremony" className="relative overflow-hidden bg-champagne" aria-labelledby="ceremony-title">
       <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 md:grid-cols-12 md:gap-8 md:px-10 md:py-36">
         <Reveal className="md:col-span-5">
-          <p className="font-sans text-xs uppercase tracking-[0.5em] text-gold">Chapter III</p>
-          <h2 id="ceremony-title" className="mt-4 font-serif text-5xl font-light leading-none text-forest md:text-7xl">
+          <h2 id="ceremony-title" className="font-serif text-5xl font-light leading-none text-forest md:text-7xl">
             The <span className="italic text-olive">ceremony</span>
           </h2>
 
-          <div className="relative mt-14 inline-flex flex-col items-center border border-gold/60 px-10 py-8 text-forest">
-            <span className="absolute inset-1.5 border border-gold/25" aria-hidden="true" />
-            <p className="font-sans text-xs uppercase tracking-[0.5em] text-olive">Sunday</p>
-            <p className="my-1 font-serif text-8xl font-light leading-none">27</p>
-            <p className="font-sans text-xs uppercase tracking-[0.5em] text-olive">December 2026</p>
+          <div className="mt-12 flex items-center gap-5 text-forest sm:gap-8">
+            <div className="flex flex-col items-center">
+              <p className="font-sans text-[10px] uppercase tracking-[0.35em] text-olive sm:text-xs sm:tracking-[0.45em]">
+                Sunday
+              </p>
+              <p className="my-1 font-serif text-7xl font-light leading-none sm:text-8xl">27</p>
+              <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-olive sm:text-xs sm:tracking-[0.45em]">
+                December 2026
+              </p>
+            </div>
+
+            <span
+              className="h-24 w-px shrink-0 bg-gradient-to-b from-transparent via-gold/70 to-transparent sm:h-28"
+              aria-hidden="true"
+            />
+
+            <div className="flex flex-col items-start">
+              <p className="font-sans text-[10px] uppercase tracking-[0.4em] text-gold">Ceremony</p>
+              <p className="mt-2 flex items-baseline gap-2 whitespace-nowrap">
+                <span className="font-serif text-5xl font-light leading-none tracking-tight text-forest sm:text-6xl">
+                  11:30
+                </span>
+                <span className="font-serif text-xl italic uppercase text-olive sm:text-2xl">AM</span>
+              </p>
+              <span className="mt-3 h-px w-10 bg-gold/60" aria-hidden="true" />
+            </div>
           </div>
         </Reveal>
 
         <Reveal delay={0.2} className="flex flex-col justify-end md:col-span-6 md:col-start-7">
-          <div className="paper photo-shadow relative p-8 md:p-12">
+          <div id="location" className="paper photo-shadow relative p-8 md:p-12">
             <p className="font-sans text-[11px] uppercase tracking-[0.45em] text-gold">Holy Matrimony at</p>
             <p className="mt-4 font-serif text-4xl leading-tight text-forest md:text-5xl">Sacred Heart Church, Chalil</p>
             <address className="mt-5 font-serif text-xl not-italic leading-relaxed text-muted-foreground">

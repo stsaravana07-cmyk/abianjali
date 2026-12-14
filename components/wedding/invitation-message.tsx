@@ -34,7 +34,7 @@ export function InvitationMessage() {
         </Reveal>
 
         <Reveal delay={0.35} className="mt-20 grid gap-12 md:grid-cols-2 md:gap-0">
-          <div className="md:border-r md:border-gold/25 md:pr-10">
+          <div id="family" className="md:border-r md:border-gold/25 md:pr-10">
             <p className="font-sans text-[11px] uppercase tracking-[0.45em] text-gold">Son of</p>
             <p className="mt-4 font-serif text-2xl leading-snug">
               Late Prince P V

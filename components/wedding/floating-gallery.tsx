@@ -59,8 +59,7 @@ export function FloatingGallery() {
       <div className="mx-auto max-w-7xl px-6 pb-32 pt-28 md:px-10 md:pt-36">
         <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-sans text-xs uppercase tracking-[0.5em] text-gold">Chapter II</p>
-            <h2 id="moments-title" className="mt-4 font-serif text-5xl font-light leading-none text-forest md:text-8xl">
+            <h2 id="moments-title" className="font-serif text-5xl font-light leading-none text-forest md:text-8xl">
               Our <span className="italic text-olive">moments</span>
             </h2>
           </div>
